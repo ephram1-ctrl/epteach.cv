@@ -1,15 +1,49 @@
 <!DOCTYPE html>
-<html lang="en-GB">
+<html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="artifact-type" content="narrative">
-  <meta name="design-style" content="riso">
-  <title>Foundations of Logic &amp; Critical Reasoning — Sketchbook Synthesis</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Work+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
-  <style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#172b45">
+<meta name="description" content="Ephrem's Learning Library — Foundations of Logic and Critical Reasoning.">
+<title>Ephrem's Learning Library</title>
+<style>
+
+    :root{--navy:#172b45;--gold:#b89555;--paper:#f6f1e7;--ink:#243247;--muted:#687386}
+    *{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 0%,#fffdf8 0%,var(--paper) 62%,#e9e0d0 100%);color:var(--ink);font-family:Manrope,Arial,sans-serif;display:grid;place-items:center;padding:28px;}
+    .frame{width:min(760px,100%);border:1px solid rgba(184,149,85,.65);padding:12px;background:rgba(255,255,255,.32);box-shadow:0 24px 70px rgba(23,43,69,.12)}
+    .panel{position:relative;text-align:center;padding:clamp(42px,8vw,78px) clamp(22px,7vw,68px);border:1px solid rgba(184,149,85,.45);background:rgba(255,253,248,.82);overflow:hidden}
+    .panel:before,.panel:after{content:'✦';position:absolute;color:var(--gold);font-size:20px}.panel:before{top:22px;left:25px}.panel:after{right:25px;bottom:22px}
+    .eyebrow{font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);font-weight:700}
+    h1{font:600 clamp(42px,8vw,68px)/.98 'Cormorant Garamond',Georgia,serif;color:var(--navy);margin:22px 0 14px}
+    .rule{width:76px;height:1px;background:var(--gold);margin:25px auto}
+    p{max-width:490px;margin:0 auto;color:var(--muted);font-size:14px;line-height:1.9}
+    .status{margin:32px auto 0;color:var(--navy);font:500 12px 'Manrope',sans-serif;letter-spacing:.08em}
+    .dots{display:inline-flex;gap:6px;margin-left:8px;vertical-align:middle}.dots i{width:5px;height:5px;border-radius:50%;background:var(--gold);animation:pulse 1s infinite alternate}.dots i:nth-child(2){animation-delay:.25s}.dots i:nth-child(3){animation-delay:.5s}
+    .actions{margin-top:26px;display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+    a{display:inline-block;text-decoration:none;padding:13px 23px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;transition:.2s}
+    .primary{background:var(--navy);color:#fff;border:1px solid var(--navy)}.primary:hover{background:#243e60;transform:translateY(-2px)}.secondary{color:var(--navy);border:1px solid rgba(23,43,69,.3)}.secondary:hover{border-color:var(--gold);color:#8b6b34}
+    footer{margin-top:34px;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#9299a3}
+    @keyframes pulse{to{opacity:.25;transform:translateY(-2px)}}
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+  
+
+
+    :root{--navy:#172b45;--gold:#b89555;--paper:#f6f1e7;--ink:#243247;--muted:#687386;--white:#fffdf8}
+    *{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 0%,#fffdf8 0%,var(--paper) 68%,#e9e0d0 100%);color:var(--ink);font-family:Manrope,Arial,sans-serif;padding:30px 20px 46px}
+    .wrap{width:min(1000px,100%);margin:auto}.top{text-align:center;padding:22px 0 30px}.eyebrow{font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);font-weight:700}
+    h1{font:600 clamp(42px,7vw,66px)/1 'Cormorant Garamond',Georgia,serif;color:var(--navy);margin:16px 0 12px}.intro{max-width:560px;margin:0 auto;color:var(--muted);font-size:13px;line-height:1.9}.ornament{display:flex;align-items:center;justify-content:center;gap:12px;margin:22px auto 0;color:var(--gold)}.ornament:before,.ornament:after{content:'';height:1px;width:54px;background:rgba(184,149,85,.7)}
+    .choices{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:26px}.card{background:rgba(255,253,248,.82);border:1px solid rgba(184,149,85,.48);padding:28px 22px 25px;min-height:265px;text-align:center;display:flex;flex-direction:column;align-items:center;box-shadow:0 12px 35px rgba(23,43,69,.055);transition:transform .2s,box-shadow .2s,border-color .2s}.card:hover{transform:translateY(-5px);border-color:var(--gold);box-shadow:0 18px 42px rgba(23,43,69,.11)}
+    .symbol{width:48px;height:48px;border:1px solid rgba(184,149,85,.7);border-radius:50%;display:grid;place-items:center;color:var(--gold);font:24px 'Cormorant Garamond',serif;margin-bottom:18px}
+    h2{font:600 27px 'Cormorant Garamond',Georgia,serif;color:var(--navy);margin:0 0 9px}.card p{font-size:12px;line-height:1.8;color:var(--muted);margin:0 0 22px;flex:1}
+    .action{display:inline-block;min-width:158px;padding:12px 16px;background:var(--navy);border:1px solid var(--navy);color:#fff;text-decoration:none;text-transform:uppercase;letter-spacing:.12em;font-size:10px;font-weight:700;transition:.2s}.action:hover{background:#274365;border-color:#274365}.action.outline{background:transparent;color:var(--navy)}.action.outline:hover{border-color:var(--gold);color:#8b6b34}
+    .about{display:none;margin:20px auto 0;max-width:760px;padding:24px 28px;background:rgba(255,253,248,.85);border:1px solid rgba(184,149,85,.48);text-align:center}.about.open{display:block;animation:appear .25s ease}.about h2{font-size:28px}.about p{font-size:13px;line-height:1.9;color:var(--muted);margin:8px auto 0;max-width:640px}.about .close{margin-top:16px;border:0;background:none;color:#8b6b34;text-decoration:underline;cursor:pointer;font:600 11px Manrope,sans-serif;letter-spacing:.08em}
+    footer{text-align:center;margin-top:38px;color:#9299a3;font-size:10px;letter-spacing:.16em;text-transform:uppercase}footer a{color:#8b6b34;text-decoration:none}footer a:hover{text-decoration:underline}
+    @keyframes appear{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+    @media(max-width:760px){.choices{grid-template-columns:1fr;max-width:470px;margin:24px auto 0}.card{min-height:225px}.top{padding-top:12px}}
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+  
+
+
     :root {
       color-scheme: light;
 
@@ -926,698 +960,777 @@
         scroll-behavior: auto !important;
       }
     }
-  </style>
+  
+/* Unified single-file navigation */
+html { scroll-behavior: smooth; }
+body { margin: 0; }
+.site-view { display: none; }
+.site-view.is-active { display: block; }
+#intro-view.is-active { display: grid; min-height: 100vh; place-items: center; }
+#choose-view.is-active { min-height: 100vh; }
+#learning-view.is-active { min-height: 100vh; }
+/* Keep the original page's visual identity while preventing hidden pages from taking space. */
+.site-view[hidden] { display: none !important; }
+
+/* Visitor registration + account profile */
+.account-bar{position:fixed;z-index:9000;top:12px;right:14px;display:none;align-items:center;gap:8px;font-family:var(--font-body,Arial,sans-serif)}
+.account-bar.visible{display:flex}
+.account-profile,.account-info-btn{border:2px solid var(--outline,#1d2a5a);background:var(--surface-container-low,#fffdf8);color:var(--on-surface,#1d2a5a);padding:8px 12px;border-radius:var(--sketch-radius-pill,999px);font:600 12px var(--font-label,Arial,sans-serif);box-shadow:3px 3px 0 var(--outline,#1d2a5a);cursor:pointer;max-width:42vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.account-profile{background:var(--sticky-yellow,#fff6a9)}
+.account-profile .avatar{display:inline-grid;place-items:center;width:22px;height:22px;margin-right:6px;border:1px solid currentColor;border-radius:50%;font-weight:800}
+.account-info-btn:hover,.account-profile:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--outline,#1d2a5a)}
+.account-overlay{position:fixed;inset:0;z-index:10000;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(15,25,45,.72);backdrop-filter:blur(5px)}
+.account-overlay.open{display:flex}
+.account-dialog{width:min(100%,460px);max-height:90vh;overflow:auto;background:#fffdf8;color:#1d2a5a;border:2px solid #1d2a5a;border-radius:18px 8px 16px 8px;padding:clamp(22px,5vw,34px);box-shadow:8px 8px 0 #b89555;font-family:var(--font-body,Arial,sans-serif)}
+.account-dialog h2{font:700 30px/1.1 Georgia,serif;color:#1d2a5a;margin:0 0 8px}.account-dialog .account-sub{font-size:13px;line-height:1.65;color:#56627b;margin:0 0 20px}
+.account-dialog label{display:block;font-size:12px;font-weight:700;margin:13px 0 6px;color:#1d2a5a}.account-dialog input{width:100%;padding:12px 13px;border:1.5px solid #aab2c5;border-radius:9px;background:#fff;color:#1d2a5a;font:14px Arial,sans-serif}.account-dialog input:focus{outline:3px solid rgba(0,90,148,.17);border-color:#005a94}
+.account-submit,.account-close,.account-edit{border:2px solid #1d2a5a;padding:11px 15px;border-radius:8px;font-weight:800;font-size:12px;cursor:pointer}.account-submit{width:100%;margin-top:18px;background:#1d2a5a;color:white}.account-submit:disabled{opacity:.55;cursor:wait}.account-close,.account-edit{background:transparent;color:#1d2a5a}.account-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.account-status{font-size:12px;line-height:1.5;margin-top:12px;color:#9b2525;min-height:18px}.account-status.good{color:#166534}.account-detail{padding:12px 13px;margin-top:9px;border:1px dashed #b89555;border-radius:9px;background:#fff9e9;overflow-wrap:anywhere}.account-detail strong{display:block;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#8b6b34;margin-bottom:4px}.account-detail span{font-size:14px;font-weight:600}
+.account-privacy{font-size:10px;line-height:1.55;color:#687386;margin-top:13px}.account-hidden{display:none!important}
+@media(max-width:560px){.account-bar{top:8px;right:8px;gap:5px}.account-profile,.account-info-btn{font-size:10px;padding:7px 9px;max-width:40vw}.account-dialog{padding:22px}}
+
+</style>
 </head>
 <body>
-  <section class="owner-contact" aria-label="Website owner contact">
-    <span class="owner-contact__label">Contact Owner</span>
-    <a class="owner-contact__link" href="https://t.me/ephrem_star" target="_blank" rel="noopener noreferrer" aria-label="Contact the owner on Telegram at ephrem_star">
-      <span aria-hidden="true">✉</span> @ephrem_star
-    </a>
-  </section>
-  <main class="page-grid notebook-sheet">
 
-    <!-- SKETCHBOOK COVER / HERO -->
-    <header class="hero-spread" id="top">
-      <div class="hero-title-wrap">
-        <span class="label-tag label-tag--ink">Chapters 1–5 · Study Sketchbook</span>
-        <h1>Foundations of <span class="hl-yellow">Logic</span> &amp; <span class="hl-pink">Critical Reasoning</span></h1>
-        <svg class="doodle-underline" viewBox="0 0 240 18" aria-hidden="true">
-          <path class="doodle-stroke--pink" stroke-width="3" d="M4,12 Q60,3 118,10 T234,7" />
-          <path class="doodle-stroke" stroke-width="2" d="M12,15 Q90,9 210,13" />
-        </svg>
-        <p>
+<!-- Visitor registration gate and account controls -->
+<div class="account-bar" id="accountBar" aria-label="Visitor account">
+  <button class="account-profile" id="profileNameBtn" type="button" aria-label="Visitor profile"><span class="avatar" id="profileInitial">?</span><span id="profileNameLabel">Visitor</span></button>
+  <button class="account-info-btn" id="accountInfoBtn" type="button">Account Information</button>
+</div>
+<div class="account-overlay" id="registrationOverlay" role="dialog" aria-modal="true" aria-labelledby="registrationTitle">
+  <section class="account-dialog">
+    <div class="eyebrow" style="margin-bottom:10px">Ephrem's Learning Library</div>
+    <h2 id="registrationTitle">Create Your Visitor Profile</h2>
+    <p class="account-sub">Enter your details to continue to the learning website. Your profile name will appear in the top corner, and you can view your submitted information using the Account Information button.</p>
+    <form id="visitorRegistrationForm">
+      <label for="visitorFullName">Full Name</label>
+      <input id="visitorFullName" name="name" type="text" autocomplete="name" placeholder="Your full name" required maxlength="100">
+      <label for="visitorPhone">Phone Number</label>
+      <input id="visitorPhone" name="phone" type="tel" autocomplete="tel" placeholder="+251 9XX XXX XXX" required maxlength="30">
+      <button class="account-submit" id="visitorSubmit" type="submit">Submit &amp; Continue</button>
+      <div class="account-status" id="registrationStatus" role="status" aria-live="polite"></div>
+    </form>
+    <p class="account-privacy">Your name and phone number will be sent to the website owner's Formspree inbox and saved in this browser so your profile can be displayed on this device. Do not use information you do not want to share.</p>
+  </section>
+</div>
+<div class="account-overlay" id="accountInfoOverlay" role="dialog" aria-modal="true" aria-labelledby="accountInfoTitle">
+  <section class="account-dialog">
+    <div class="eyebrow" style="margin-bottom:10px">Your visitor profile</div>
+    <h2 id="accountInfoTitle">Account Information</h2>
+    <p class="account-sub">These are the details you submitted for this website.</p>
+    <div class="account-detail"><strong>Profile Name</strong><span id="savedProfileName">—</span></div>
+    <div class="account-detail"><strong>Phone Number</strong><span id="savedProfilePhone">—</span></div>
+    <div class="account-actions">
+      <button class="account-edit" id="editAccountBtn" type="button">Edit Information</button>
+      <button class="account-close" id="closeAccountInfo" type="button">Close</button>
+    </div>
+    <p class="account-privacy">This profile is stored in this browser only. Clearing browser data or using another device may remove or hide it.</p>
+  </section>
+</div>
+
+<div id="intro-view" class="site-view is-active">
+<main class="frame"><section class="panel">
+<div class="eyebrow">A place for thoughtful learning</div>
+<h1>Welcome to<br/>Ephrem's Library</h1><div class="rule"></div>
+<p>A quiet space for exploring ideas, sharpening your reasoning, and learning to think with clarity. Your next page is just ahead.</p>
+<div class="status">Preparing your entrance<span class="dots"><i></i><i></i><i></i></span></div>
+<div class="actions"><a class="primary" href="#choose" data-view="choose">Continue to Welcome Page</a><a class="secondary" href="#choose" data-view="choose">Skip Intro</a></div>
+<footer>Logic · Reason · Understanding</footer>
+</section></main>
+</div>
+<div id="choose-view" class="site-view" hidden>
+<main class="wrap">
+<header class="top"><div class="eyebrow">Ephrem's Learning Library</div><h1>Choose Your Destination</h1><p class="intro">Every great journey begins with a choice. Select where you would like to go, and make yourself at home.</p><div class="ornament">✦</div></header>
+<section aria-label="Choose a destination" class="choices">
+<article class="card"><div aria-hidden="true" class="symbol">Ⅰ</div><h2>Enter the Website</h2><p>Explore Foundations of Logic &amp; Critical Reasoning, with lessons and interactive learning activities.</p><a class="action" href="#learning" data-view="learning">Enter Website</a></article>
+<article class="card"><div aria-hidden="true" class="symbol">✉</div><h2>Contact the Owner</h2><p>Have a question or want to get in touch? Connect directly with the owner through Telegram.</p><a class="action" href="https://t.me/ephrem_star" rel="noopener noreferrer" target="_blank">Contact on Telegram</a></article>
+<article class="card"><div aria-hidden="true" class="symbol">Ⅱ</div><h2>About the Website</h2><p>Learn about the purpose of this learning space and what you can discover inside.</p><button aria-controls="aboutPanel" aria-expanded="false" class="action outline" id="aboutButton" type="button">Discover More</button></article>
+</section>
+<section aria-hidden="true" class="about" id="aboutPanel"><h2>About This Learning Space</h2><p><strong>Foundations of Logic &amp; Critical Reasoning</strong> is an educational space dedicated to understanding ideas, examining arguments, recognizing patterns in reasoning, and developing clearer, more thoughtful thinking. Explore the material at your own pace and use the interactive activities to test your understanding.</p><button class="close" id="closeAbout" type="button">Close</button></section>
+<footer>Logic <span aria-hidden="true">·</span> Reason <span aria-hidden="true">·</span> Understanding   |   <a href="https://t.me/ephrem_star" rel="noopener noreferrer" target="_blank">Ephrem · Owner</a></footer>
+</main>
+
+</div>
+<div id="learning-view" class="site-view" hidden>
+
+<section aria-label="Website owner contact" class="owner-contact">
+<span class="owner-contact__label">Contact Owner</span>
+<a aria-label="Contact the owner on Telegram at ephrem_star" class="owner-contact__link" href="https://t.me/ephrem_star" rel="noopener noreferrer" target="_blank">
+<span aria-hidden="true">✉</span> @ephrem_star
+    </a>
+</section>
+<main class="page-grid notebook-sheet">
+<!-- SKETCHBOOK COVER / HERO -->
+<header class="hero-spread" id="top">
+<div class="hero-title-wrap">
+<span class="label-tag label-tag--ink">Chapters 1–5 · Study Sketchbook</span>
+<h1>Foundations of <span class="hl-yellow">Logic</span> &amp; <span class="hl-pink">Critical Reasoning</span></h1>
+<svg aria-hidden="true" class="doodle-underline" viewbox="0 0 240 18">
+<path class="doodle-stroke--pink" d="M4,12 Q60,3 118,10 T234,7" stroke-width="3"></path>
+<path class="doodle-stroke" d="M12,15 Q90,9 210,13" stroke-width="2"></path>
+</svg>
+<p>
           Logic is simultaneously a <span class="hl-blue">branch of philosophy</span> and an <span class="hl-yellow">instrument of clear thought</span>.
           This illustrated notebook synthesises how early Greek wonder evolved into systematic reasoning, how arguments are dissected and evaluated, how language shapes truth claims, and how twenty-two informal fallacies disguise bad reasoning as good.
         </p>
-
-        <nav class="toc-strip" aria-label="Chapters in this sketchbook">
-          <a class="toc-chip" href="#ch1">I. Philosophy &amp; Branches</a>
-          <a class="toc-chip" href="#ch2">II. Arguments &amp; Evaluation</a>
-          <a class="toc-chip" href="#ch3">III. Language &amp; Definitions</a>
-          <a class="toc-chip" href="#ch4">IV. Critical Standards</a>
-          <a class="toc-chip" href="#ch5">V. 22 Fallacies</a>
-          <a class="toc-chip" href="#bench">Practice Bench</a>
-        </nav>
-      </div>
-
-      <aside class="sticky-note" aria-label="Notebook overview">
-        <div class="sticky-note__title">The Core Takeaway
-          <svg class="doodle" width="28" height="28" viewBox="0 0 28 28" aria-hidden="true">
-            <path class="doodle-stroke--pink" stroke-width="2.2" d="M4,18 C9,18 14,13 19,8 M14,7 L20,7 L19,13" />
-          </svg>
-        </div>
-        <p style="margin-bottom: var(--space-sm);">
+<nav aria-label="Chapters in this sketchbook" class="toc-strip">
+<a class="toc-chip" href="#ch1">I. Philosophy &amp; Branches</a>
+<a class="toc-chip" href="#ch2">II. Arguments &amp; Evaluation</a>
+<a class="toc-chip" href="#ch3">III. Language &amp; Definitions</a>
+<a class="toc-chip" href="#ch4">IV. Critical Standards</a>
+<a class="toc-chip" href="#ch5">V. 22 Fallacies</a>
+<a class="toc-chip" href="#bench">Practice Bench</a>
+</nav>
+</div>
+<aside aria-label="Notebook overview" class="sticky-note">
+<div class="sticky-note__title">The Core Takeaway
+          <svg aria-hidden="true" class="doodle" height="28" viewbox="0 0 28 28" width="28">
+<path class="doodle-stroke--pink" d="M4,18 C9,18 14,13 19,8 M14,7 L20,7 L19,13" stroke-width="2.2"></path>
+</svg>
+</div>
+<p style="margin-bottom: var(--space-sm);">
           Philosophy teaches <strong>how</strong> to think rather than <strong>what</strong> to believe. To judge any claim fairly, ask two separate questions:
         </p>
-        <ol style="margin-bottom: 0; padding-left: var(--space-lg); font-size: 0.95rem;">
-          <li><strong>Inferential claim:</strong> Do the premises actually support the conclusion?</li>
-          <li><strong>Factual claim:</strong> Are the premises true and free from hidden linguistic tricks?</li>
-        </ol>
-      </aside>
-    </header>
-
-    <!-- CHAPTER 1: PHILOSOPHY, EARLIEST THINKERS & CORE BRANCHES -->
-    <section class="chapter-section" id="ch1">
-      <div class="chapter-header">
-        <div>
-          <span class="label-tag">Chapter One · Meaning, Origins &amp; Scope</span>
-          <h2>From Ionian Wonder to the Four Core Branches</h2>
-          <p class="chapter-lead">
+<ol style="margin-bottom: 0; padding-left: var(--space-lg); font-size: 0.95rem;">
+<li><strong>Inferential claim:</strong> Do the premises actually support the conclusion?</li>
+<li><strong>Factual claim:</strong> Are the premises true and free from hidden linguistic tricks?</li>
+</ol>
+</aside>
+</header>
+<!-- CHAPTER 1: PHILOSOPHY, EARLIEST THINKERS & CORE BRANCHES -->
+<section class="chapter-section" id="ch1">
+<div class="chapter-header">
+<div>
+<span class="label-tag">Chapter One · Meaning, Origins &amp; Scope</span>
+<h2>From Ionian Wonder to the Four Core Branches</h2>
+<p class="chapter-lead">
             The earliest documented Western philosophers lived not on mainland Greece, but along the coasts of Asia Minor (modern Turkey) and southern Italy. In that sixth-century intellectual cauldron, science, religion, and philosophy fermented together.
           </p>
-        </div>
-        <svg class="doodle" width="64" height="52" viewBox="0 0 64 52" aria-hidden="true">
-          <circle class="doodle-fill--yellow" cx="32" cy="26" r="20" />
-          <path class="doodle-stroke" stroke-width="2.2" d="M12,28 C12,14 24,8 35,10 C48,12 54,24 49,35 C44,45 27,47 17,40" />
-          <path class="doodle-stroke--pink" stroke-width="2" d="M32,16 L32,36 M22,26 L42,26" />
-        </svg>
-      </div>
-
-      <!-- Loose vs Strict + Nature -->
-      <div class="two-col-asymmetric">
-        <div class="sketch-card">
-          <h3>“Having” vs. “Doing” Philosophy</h3>
-          <p>
+</div>
+<svg aria-hidden="true" class="doodle" height="52" viewbox="0 0 64 52" width="64">
+<circle class="doodle-fill--yellow" cx="32" cy="26" r="20"></circle>
+<path class="doodle-stroke" d="M12,28 C12,14 24,8 35,10 C48,12 54,24 49,35 C44,45 27,47 17,40" stroke-width="2.2"></path>
+<path class="doodle-stroke--pink" d="M32,16 L32,36 M22,26 L42,26" stroke-width="2"></path>
+</svg>
+</div>
+<!-- Loose vs Strict + Nature -->
+<div class="two-col-asymmetric">
+<div class="sketch-card">
+<h3>“Having” vs. “Doing” Philosophy</h3>
+<p>
             Derived from Greek <em>philia</em> (love) and <em>sophia</em> (wisdom), <strong>Pythagoras</strong> coined the word <em>philosopher</em> — “one attempting to find out” — refusing the boastful title of <em>sage</em> (“those who know”). He likened philosophers to spectators at the ancient games: neither chasing pleasure nor glory, but observing for truth.
           </p>
-          <div class="two-col-equal" style="margin-top: var(--space-md);">
-            <div class="sketch-card--recessed">
-              <h4>Informal / Loose Sense</h4>
-              <p style="margin-bottom: 0; font-size: 0.95rem;">
+<div class="two-col-equal" style="margin-top: var(--space-md);">
+<div class="sketch-card--recessed">
+<h4>Informal / Loose Sense</h4>
+<p style="margin-bottom: 0; font-size: 0.95rem;">
                 “Having” a philosophy: personal attitudes, uncritically held beliefs, or everyday worldviews (“My philosophy is…”). Necessary as raw material, yet insufficient on its own.
               </p>
-            </div>
-            <div class="sketch-card--recessed" style="background: var(--sticky-yellow);">
-              <h4>Academic / Strict Sense</h4>
-              <p style="margin-bottom: 0; font-size: 0.95rem;">
+</div>
+<div class="sketch-card--recessed" style="background: var(--sticky-yellow);">
+<h4>Academic / Strict Sense</h4>
+<p style="margin-bottom: 0; font-size: 0.95rem;">
                 “Doing” philosophy: a <span class="hl-blue">critical and constructive</span> rational enterprise — analysing concepts, testing arguments, and seeking a coherent view of reality as a whole.
               </p>
-            </div>
-          </div>
-        </div>
-
-        <aside class="sticky-note sticky-note--tilt-left">
-          <div class="sticky-note__title">Why Study Philosophy?</div>
-          <ul style="margin-bottom: 0; font-size: 0.94rem;">
-            <li>Sharpens analytical skill to spot hidden assumptions in any position.</li>
-            <li>Builds independent judgement across disciplinary boundaries.</li>
-            <li>Clarifies language so muddled terms do not derail debate.</li>
-            <li>Cultivates coherent value systems in ethics, art, and civic life.</li>
-          </ul>
-        </aside>
-      </div>
-
-      <!-- Interactive Pre-Socratic Timeline -->
-      <div class="card-wrapper">
-        <h3>Interactive Pre-Socratic Timeline: Seeking the <em>Arche</em></h3>
-        <p>
+</div>
+</div>
+</div>
+<aside class="sticky-note sticky-note--tilt-left">
+<div class="sticky-note__title">Why Study Philosophy?</div>
+<ul style="margin-bottom: 0; font-size: 0.94rem;">
+<li>Sharpens analytical skill to spot hidden assumptions in any position.</li>
+<li>Builds independent judgement across disciplinary boundaries.</li>
+<li>Clarifies language so muddled terms do not derail debate.</li>
+<li>Cultivates coherent value systems in ethics, art, and civic life.</li>
+</ul>
+</aside>
+</div>
+<!-- Interactive Pre-Socratic Timeline -->
+<div class="card-wrapper">
+<h3>Interactive Pre-Socratic Timeline: Seeking the <em>Arche</em></h3>
+<p>
           The Milesians were called <em>physiologists</em> because they sought a rational account (<em>logos</em>) of nature (<em>physis</em>). Looking at a world in constant flux (“becoming”) and infinite plurality, they asked: <strong>what single, living, self-caused substance (<em>Arche</em>) underlies everything?</strong> Select a thinker below to inspect their sketchbook card.
         </p>
-
-        <div class="timeline-rail" role="group" aria-label="Pre-Socratic philosophers timeline">
-          <button type="button" class="timeline-node" aria-pressed="true" onclick="selectThinker('pythagoras', this)">
-            <span class="timeline-node__era">6th c. BC · Samos / Italy</span>
-            <span>Pythagoras</span>
-          </button>
-          <button type="button" class="timeline-node" aria-pressed="false" onclick="selectThinker('thales', this)">
-            <span class="timeline-node__era">c. 585 BC · Miletus</span>
-            <span>Thales</span>
-          </button>
-          <button type="button" class="timeline-node" aria-pressed="false" onclick="selectThinker('anaximander', this)">
-            <span class="timeline-node__era">6th c. BC · Miletus</span>
-            <span>Anaximander</span>
-          </button>
-          <button type="button" class="timeline-node" aria-pressed="false" onclick="selectThinker('anaximenes', this)">
-            <span class="timeline-node__era">6th c. BC · Miletus</span>
-            <span>Anaximenes</span>
-          </button>
-          <button type="button" class="timeline-node" aria-pressed="false" onclick="selectThinker('xenophanes', this)">
-            <span class="timeline-node__era">5th c. BC · Colophon</span>
-            <span>Xenophanes</span>
-          </button>
-          <button type="button" class="timeline-node" aria-pressed="false" onclick="selectThinker('heraclitus', this)">
-            <span class="timeline-node__era">c. 500 BC · Ephesus</span>
-            <span>Heraclitus</span>
-          </button>
-          <button type="button" class="timeline-node" aria-pressed="false" onclick="selectThinker('parmenides', this)">
-            <span class="timeline-node__era">Late 6th c. BC · Elea</span>
-            <span>Parmenides</span>
-          </button>
-          <button type="button" class="timeline-node" aria-pressed="false" onclick="selectThinker('empedocles', this)">
-            <span class="timeline-node__era">Mid-5th c. BC · Sicily</span>
-            <span>Empedocles</span>
-          </button>
-          <button type="button" class="timeline-node" aria-pressed="false" onclick="selectThinker('democritus', this)">
-            <span class="timeline-node__era">5th c. BC · Abdera</span>
-            <span>Democritus</span>
-          </button>
-        </div>
-
-        <div class="sketch-card sketch-card--alt" id="thinker-card" style="margin-top: var(--space-md);">
-          <div class="specimen-panel">
-            <div>
-              <span class="arche-badge" id="thinker-arche">First Principle: Number, Harmony &amp; Soul</span>
-              <h4 id="thinker-name" style="font-size: 1.85rem; margin-bottom: var(--space-xs);">Pythagoras (Samos &amp; Croton)</h4>
-              <p id="thinker-summary"></p>
-              <p id="thinker-detail" style="margin-bottom: 0; font-size: 0.96rem; color: var(--on-surface-variant);"></p>
-            </div>
-            <div class="sticky-note sticky-note--pink" style="margin-top: var(--space-xs);">
-              <div class="sticky-note__title">Sketchbook Note</div>
-              <p id="thinker-note" style="margin-bottom: var(--space-sm); font-size: 0.95rem;"></p>
-              <div id="thinker-svg" aria-hidden="true"></div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Four Core Branches -->
-      <div>
-        <h3>The Four Core Branches of Philosophy</h3>
-        <p>Select any branch card to inspect its central questions, internal divisions, and how it connects to the rest of philosophy.</p>
-        <div class="branch-grid" role="group" aria-label="Core branches of philosophy">
-          <button type="button" class="branch-tab-card" aria-pressed="true" onclick="selectBranch('metaphysics', this)">
-            <span class="branch-tab-card__title">1. Metaphysics</span>
-            <span class="branch-tab-card__sub">Reality &amp; Being</span>
-          </button>
-          <button type="button" class="branch-tab-card" aria-pressed="false" onclick="selectBranch('epistemology', this)">
-            <span class="branch-tab-card__title">2. Epistemology</span>
-            <span class="branch-tab-card__sub">Knowledge &amp; Truth</span>
-          </button>
-          <button type="button" class="branch-tab-card" aria-pressed="false" onclick="selectBranch('axiology', this)">
-            <span class="branch-tab-card__title">3. Axiology</span>
-            <span class="branch-tab-card__sub">Ethics, Art &amp; Society</span>
-          </button>
-          <button type="button" class="branch-tab-card" aria-pressed="false" onclick="selectBranch('logic', this)">
-            <span class="branch-tab-card__title">4. Logic</span>
-            <span class="branch-tab-card__sub">Right Reasoning</span>
-          </button>
-        </div>
-
-        <div class="sketch-card" id="branch-detail" style="margin-top: var(--space-md);">
-          <!-- Populated by JS on load -->
-        </div>
-      </div>
-    </section>
-
-    <!-- CHAPTER 2: ARGUMENTS, NON-ARGUMENTS & EVALUATION -->
-    <section class="chapter-section" id="ch2">
-      <div class="chapter-header">
-        <div>
-          <span class="label-tag label-tag--magenta">Chapter Two · Anatomy &amp; Appraisal</span>
-          <h2>Dissecting Arguments &amp; Evaluating Reasoning</h2>
-          <p class="chapter-lead">
+<div aria-label="Pre-Socratic philosophers timeline" class="timeline-rail" role="group">
+<button aria-pressed="true" class="timeline-node" onclick="selectThinker('pythagoras', this)" type="button">
+<span class="timeline-node__era">6th c. BC · Samos / Italy</span>
+<span>Pythagoras</span>
+</button>
+<button aria-pressed="false" class="timeline-node" onclick="selectThinker('thales', this)" type="button">
+<span class="timeline-node__era">c. 585 BC · Miletus</span>
+<span>Thales</span>
+</button>
+<button aria-pressed="false" class="timeline-node" onclick="selectThinker('anaximander', this)" type="button">
+<span class="timeline-node__era">6th c. BC · Miletus</span>
+<span>Anaximander</span>
+</button>
+<button aria-pressed="false" class="timeline-node" onclick="selectThinker('anaximenes', this)" type="button">
+<span class="timeline-node__era">6th c. BC · Miletus</span>
+<span>Anaximenes</span>
+</button>
+<button aria-pressed="false" class="timeline-node" onclick="selectThinker('xenophanes', this)" type="button">
+<span class="timeline-node__era">5th c. BC · Colophon</span>
+<span>Xenophanes</span>
+</button>
+<button aria-pressed="false" class="timeline-node" onclick="selectThinker('heraclitus', this)" type="button">
+<span class="timeline-node__era">c. 500 BC · Ephesus</span>
+<span>Heraclitus</span>
+</button>
+<button aria-pressed="false" class="timeline-node" onclick="selectThinker('parmenides', this)" type="button">
+<span class="timeline-node__era">Late 6th c. BC · Elea</span>
+<span>Parmenides</span>
+</button>
+<button aria-pressed="false" class="timeline-node" onclick="selectThinker('empedocles', this)" type="button">
+<span class="timeline-node__era">Mid-5th c. BC · Sicily</span>
+<span>Empedocles</span>
+</button>
+<button aria-pressed="false" class="timeline-node" onclick="selectThinker('democritus', this)" type="button">
+<span class="timeline-node__era">5th c. BC · Abdera</span>
+<span>Democritus</span>
+</button>
+</div>
+<div class="sketch-card sketch-card--alt" id="thinker-card" style="margin-top: var(--space-md);">
+<div class="specimen-panel">
+<div>
+<span class="arche-badge" id="thinker-arche">First Principle: Number, Harmony &amp; Soul</span>
+<h4 id="thinker-name" style="font-size: 1.85rem; margin-bottom: var(--space-xs);">Pythagoras (Samos &amp; Croton)</h4>
+<p id="thinker-summary"></p>
+<p id="thinker-detail" style="margin-bottom: 0; font-size: 0.96rem; color: var(--on-surface-variant);"></p>
+</div>
+<div class="sticky-note sticky-note--pink" style="margin-top: var(--space-xs);">
+<div class="sticky-note__title">Sketchbook Note</div>
+<p id="thinker-note" style="margin-bottom: var(--space-sm); font-size: 0.95rem;"></p>
+<div aria-hidden="true" id="thinker-svg"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Four Core Branches -->
+<div>
+<h3>The Four Core Branches of Philosophy</h3>
+<p>Select any branch card to inspect its central questions, internal divisions, and how it connects to the rest of philosophy.</p>
+<div aria-label="Core branches of philosophy" class="branch-grid" role="group">
+<button aria-pressed="true" class="branch-tab-card" onclick="selectBranch('metaphysics', this)" type="button">
+<span class="branch-tab-card__title">1. Metaphysics</span>
+<span class="branch-tab-card__sub">Reality &amp; Being</span>
+</button>
+<button aria-pressed="false" class="branch-tab-card" onclick="selectBranch('epistemology', this)" type="button">
+<span class="branch-tab-card__title">2. Epistemology</span>
+<span class="branch-tab-card__sub">Knowledge &amp; Truth</span>
+</button>
+<button aria-pressed="false" class="branch-tab-card" onclick="selectBranch('axiology', this)" type="button">
+<span class="branch-tab-card__title">3. Axiology</span>
+<span class="branch-tab-card__sub">Ethics, Art &amp; Society</span>
+</button>
+<button aria-pressed="false" class="branch-tab-card" onclick="selectBranch('logic', this)" type="button">
+<span class="branch-tab-card__title">4. Logic</span>
+<span class="branch-tab-card__sub">Right Reasoning</span>
+</button>
+</div>
+<div class="sketch-card" id="branch-detail" style="margin-top: var(--space-md);">
+<!-- Populated by JS on load -->
+</div>
+</div>
+</section>
+<!-- CHAPTER 2: ARGUMENTS, NON-ARGUMENTS & EVALUATION -->
+<section class="chapter-section" id="ch2">
+<div class="chapter-header">
+<div>
+<span class="label-tag label-tag--magenta">Chapter Two · Anatomy &amp; Appraisal</span>
+<h2>Dissecting Arguments &amp; Evaluating Reasoning</h2>
+<p class="chapter-lead">
             An argument is not a quarrel; it is a group of statements in which one or more <strong>premises</strong> claim to provide evidence or support for a <strong>conclusion</strong>. Crucially, many passages that look like arguments lack an inferential claim altogether.
           </p>
-        </div>
-        <svg class="doodle" width="68" height="50" viewBox="0 0 68 50" aria-hidden="true">
-          <rect class="doodle-stroke--ink" stroke-width="2" x="6" y="6" width="24" height="16" rx="4" />
-          <rect class="doodle-stroke--ink" stroke-width="2" x="6" y="28" width="24" height="16" rx="4" />
-          <path class="doodle-stroke--pink" stroke-width="2.2" d="M32,14 Q42,24 44,25 M32,36 Q42,26 44,25 M44,25 L58,25 M53,20 L59,25 L53,30" />
-        </svg>
-      </div>
-
-      <!-- Interactive Passage Dissector -->
-      <div class="sketch-card sketch-card--alt">
-        <h3>Interactive Passage Dissector: Argument or Non-Argument?</h3>
-        <p>
+</div>
+<svg aria-hidden="true" class="doodle" height="50" viewbox="0 0 68 50" width="68">
+<rect class="doodle-stroke--ink" height="16" rx="4" stroke-width="2" width="24" x="6" y="6"></rect>
+<rect class="doodle-stroke--ink" height="16" rx="4" stroke-width="2" width="24" x="6" y="28"></rect>
+<path class="doodle-stroke--pink" d="M32,14 Q42,24 44,25 M32,36 Q42,26 44,25 M44,25 L58,25 M53,20 L59,25 L53,30" stroke-width="2.2"></path>
+</svg>
+</div>
+<!-- Interactive Passage Dissector -->
+<div class="sketch-card sketch-card--alt">
+<h3>Interactive Passage Dissector: Argument or Non-Argument?</h3>
+<p>
           Two conditions make a passage an argument: a <strong>factual claim</strong> (evidence offered) and an <strong>inferential claim</strong> (that the conclusion follows from that evidence). Choose a passage below to inspect its structure.
         </p>
-
-        <div class="btn-row" role="group" aria-label="Sample passages to dissect" style="margin-bottom: var(--space-md);">
-          <button type="button" class="sketch-btn" aria-pressed="true" onclick="selectPassage('explicit', this)">Explicit Indicators</button>
-          <button type="button" class="sketch-btn" aria-pressed="false" onclick="selectPassage('implicit', this)">No Indicators</button>
-          <button type="button" class="sketch-btn" aria-pressed="false" onclick="selectPassage('report', this)">Report</button>
-          <button type="button" class="sketch-btn" aria-pressed="false" onclick="selectPassage('conditional', this)">Conditional</button>
-          <button type="button" class="sketch-btn" aria-pressed="false" onclick="selectPassage('illustration', this)">Illustration</button>
-          <button type="button" class="sketch-btn" aria-pressed="false" onclick="selectPassage('explanation', this)">Explanation</button>
-        </div>
-
-        <div class="two-col-asymmetric">
-          <div>
-            <div class="passage-box" id="passage-display"></div>
-            <div class="legend-row" style="margin-top: var(--space-sm);">
-              <span><span class="token-premise">Premise(s)</span></span>
-              <span><span class="token-conclusion">Conclusion</span></span>
-              <span><span class="token-indicator">Indicator word</span></span>
-            </div>
-          </div>
-          <div class="sticky-note" id="passage-verdict-box">
-            <div class="sticky-note__title" id="passage-verdict-title">Argument</div>
-            <p id="passage-verdict-text" style="margin-bottom: 0; font-size: 0.95rem;"></p>
-          </div>
-        </div>
-      </div>
-
-      <!-- Collapsible Reference: Indicator Words, 4 Explanation Tests, Necessary/Sufficient -->
-      <div class="two-col-equal">
-        <details class="sketch-details">
-          <summary>Indicator Word Traps &amp; 4 Tests for Explanations</summary>
-          <div style="margin-top: var(--space-sm);">
-            <p style="font-size: 0.94rem;">
-              <strong>Premise indicators:</strong> <em>since, because, for, given that, seeing that, considering that, inasmuch as, as, in view of the fact that, owing to.</em><br>
-              <strong>Conclusion indicators:</strong> <em>therefore, thus, hence, consequently, so, accordingly, it follows that, for this reason, that is why, we may infer that.</em>
+<div aria-label="Sample passages to dissect" class="btn-row" role="group" style="margin-bottom: var(--space-md);">
+<button aria-pressed="true" class="sketch-btn" onclick="selectPassage('explicit', this)" type="button">Explicit Indicators</button>
+<button aria-pressed="false" class="sketch-btn" onclick="selectPassage('implicit', this)" type="button">No Indicators</button>
+<button aria-pressed="false" class="sketch-btn" onclick="selectPassage('report', this)" type="button">Report</button>
+<button aria-pressed="false" class="sketch-btn" onclick="selectPassage('conditional', this)" type="button">Conditional</button>
+<button aria-pressed="false" class="sketch-btn" onclick="selectPassage('illustration', this)" type="button">Illustration</button>
+<button aria-pressed="false" class="sketch-btn" onclick="selectPassage('explanation', this)" type="button">Explanation</button>
+</div>
+<div class="two-col-asymmetric">
+<div>
+<div class="passage-box" id="passage-display"></div>
+<div class="legend-row" style="margin-top: var(--space-sm);">
+<span><span class="token-premise">Premise(s)</span></span>
+<span><span class="token-conclusion">Conclusion</span></span>
+<span><span class="token-indicator">Indicator word</span></span>
+</div>
+</div>
+<div class="sticky-note" id="passage-verdict-box">
+<div class="sticky-note__title" id="passage-verdict-title">Argument</div>
+<p id="passage-verdict-text" style="margin-bottom: 0; font-size: 0.95rem;"></p>
+</div>
+</div>
+</div>
+<!-- Collapsible Reference: Indicator Words, 4 Explanation Tests, Necessary/Sufficient -->
+<div class="two-col-equal">
+<details class="sketch-details">
+<summary>Indicator Word Traps &amp; 4 Tests for Explanations</summary>
+<div style="margin-top: var(--space-sm);">
+<p style="font-size: 0.94rem;">
+<strong>Premise indicators:</strong> <em>since, because, for, given that, seeing that, considering that, inasmuch as, as, in view of the fact that, owing to.</em><br/>
+<strong>Conclusion indicators:</strong> <em>therefore, thus, hence, consequently, so, accordingly, it follows that, for this reason, that is why, we may infer that.</em>
+</p>
+<p style="font-size: 0.92rem; background: var(--sticky-pink); padding: var(--space-sm); border-radius: var(--rounded);">
+<strong>Context trap:</strong> Indicator words do not guarantee an argument! In <em>“I haven’t seen you <strong>since</strong> high school”</em> or <em>“It was <strong>so</strong> cold the ski resorts shut”</em>, the words mark time or degree, not logical inference.
             </p>
-            <p style="font-size: 0.92rem; background: var(--sticky-pink); padding: var(--space-sm); border-radius: var(--rounded);">
-              <strong>Context trap:</strong> Indicator words do not guarantee an argument! In <em>“I haven’t seen you <strong>since</strong> high school”</em> or <em>“It was <strong>so</strong> cold the ski resorts shut”</em>, the words mark time or degree, not logical inference.
-            </p>
-            <p style="font-size: 0.94rem; margin-bottom: var(--space-xs);">
-              <strong>Distinguishing Explanations (<em>why</em>) from Arguments (<em>that</em>):</strong>
-            </p>
-            <ul style="font-size: 0.92rem; margin-bottom: 0;">
-              <li><strong>Common-Knowledge Test:</strong> Explaining a well-known fact (e.g., why the <em>Titanic</em> sank) signals an explanation.</li>
-              <li><strong>Past-Event Test:</strong> Accounts of past events are usually explanations rather than proofs.</li>
-              <li><strong>Author’s Intent Test:</strong> Is the writer trying to prove <em>that</em> X happened, or show <em>why</em> X happened?</li>
-              <li><strong>Principle of Charity Test:</strong> Never interpret an unclear passage as a bad argument if it reasonably reads as a non-argument.</li>
-            </ul>
-          </div>
-        </details>
-
-        <div class="sketch-card--recessed">
-          <h4>Necessary vs. Sufficient Conditions Check</h4>
-          <p style="font-size: 0.92rem; margin-bottom: var(--space-sm);">
-            <strong>Sufficient:</strong> A guarantees B. <strong>Necessary:</strong> Without A, B cannot occur. Click to reveal each logical relationship:
+<p style="font-size: 0.94rem; margin-bottom: var(--space-xs);">
+<strong>Distinguishing Explanations (<em>why</em>) from Arguments (<em>that</em>):</strong>
+</p>
+<ul style="font-size: 0.92rem; margin-bottom: 0;">
+<li><strong>Common-Knowledge Test:</strong> Explaining a well-known fact (e.g., why the <em>Titanic</em> sank) signals an explanation.</li>
+<li><strong>Past-Event Test:</strong> Accounts of past events are usually explanations rather than proofs.</li>
+<li><strong>Author’s Intent Test:</strong> Is the writer trying to prove <em>that</em> X happened, or show <em>why</em> X happened?</li>
+<li><strong>Principle of Charity Test:</strong> Never interpret an unclear passage as a bad argument if it reasonably reads as a non-argument.</li>
+</ul>
+</div>
+</details>
+<div class="sketch-card--recessed">
+<h4>Necessary vs. Sufficient Conditions Check</h4>
+<p style="font-size: 0.92rem; margin-bottom: var(--space-sm);">
+<strong>Sufficient:</strong> A guarantees B. <strong>Necessary:</strong> Without A, B cannot occur. Click to reveal each logical relationship:
           </p>
-          <div id="conditions-list">
-            <div class="cond-row">
-              <span style="font-size: 0.92rem;"><strong>1.</strong> Being a male is ___ for being a father.</span>
-              <button type="button" class="sketch-btn" onclick="revealCond(this, 0)">Reveal</button>
-            </div>
-            <div class="cond-row">
-              <span style="font-size: 0.92rem;"><strong>2.</strong> Being a square is ___ for having four sides.</span>
-              <button type="button" class="sketch-btn" onclick="revealCond(this, 1)">Reveal</button>
-            </div>
-            <div class="cond-row">
-              <span style="font-size: 0.92rem;"><strong>3.</strong> Thomas being a father is ___ for his being a male parent.</span>
-              <button type="button" class="sketch-btn" onclick="revealCond(this, 2)">Reveal</button>
-            </div>
-            <div class="cond-row">
-              <span style="font-size: 0.92rem;"><strong>4.</strong> Having a married brother is ___ for being an aunt.</span>
-              <button type="button" class="sketch-btn" onclick="revealCond(this, 3)">Reveal</button>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Deduction vs Induction Comparison Cards -->
-      <div>
-        <h3>Deduction vs. Induction: Strength of the Inferential Link</h3>
-        <p>
+<div id="conditions-list">
+<div class="cond-row">
+<span style="font-size: 0.92rem;"><strong>1.</strong> Being a male is ___ for being a father.</span>
+<button class="sketch-btn" onclick="revealCond(this, 0)" type="button">Reveal</button>
+</div>
+<div class="cond-row">
+<span style="font-size: 0.92rem;"><strong>2.</strong> Being a square is ___ for having four sides.</span>
+<button class="sketch-btn" onclick="revealCond(this, 1)" type="button">Reveal</button>
+</div>
+<div class="cond-row">
+<span style="font-size: 0.92rem;"><strong>3.</strong> Thomas being a father is ___ for his being a male parent.</span>
+<button class="sketch-btn" onclick="revealCond(this, 2)" type="button">Reveal</button>
+</div>
+<div class="cond-row">
+<span style="font-size: 0.92rem;"><strong>4.</strong> Having a married brother is ___ for being an aunt.</span>
+<button class="sketch-btn" onclick="revealCond(this, 3)" type="button">Reveal</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Deduction vs Induction Comparison Cards -->
+<div>
+<h3>Deduction vs. Induction: Strength of the Inferential Link</h3>
+<p>
           Contrary to popular textbook myth, deduction is <em>not</em> “general to particular” and induction is <em>not</em> “particular to general”. The real boundary is whether the conclusion is claimed to follow with <strong>strict necessity</strong> or <strong>probability</strong>.
         </p>
-
-        <div class="two-col-equal">
-          <article class="compare-card compare-card--deductive">
-            <div style="display: flex; justify-content: space-between; align-items: center;">
-              <h4 style="margin: 0; font-size: 1.7rem;">Deductive Arguments</h4>
-              <span class="label-tag">Strict Necessity</span>
-            </div>
-            <ul style="font-size: 0.96rem; margin-bottom: var(--space-xs);">
-              <li>If premises are true, conclusion <strong>must</strong> be true (impossible to be false).</li>
-              <li>Logically inconsistent to assert premises and deny conclusion.</li>
-              <li><strong>Indicators:</strong> <em>certainly, definitely, necessarily, entails, logically implies.</em></li>
-              <li><strong>Common patterns:</strong> Mathematics, definitions, categorical/hypothetical/disjunctive syllogisms.</li>
-            </ul>
-            <div class="sticky-note sticky-note--tilt-left" style="transform: rotate(-0.8deg);">
-              <div class="sticky-note__title" style="font-size: 1.2rem;">Myth-Buster: Particular → General</div>
-              <p style="margin-bottom: 0; font-size: 0.9rem;">
-                <em>“Lincoln was President from 1861 to 1865. Therefore, all persons born during Lincoln’s presidency were born in the nineteenth century.”</em><br>
-                <strong>Deductive!</strong> Moves from a particular premise to a general conclusion with strict certainty.
+<div class="two-col-equal">
+<article class="compare-card compare-card--deductive">
+<div style="display: flex; justify-content: space-between; align-items: center;">
+<h4 style="margin: 0; font-size: 1.7rem;">Deductive Arguments</h4>
+<span class="label-tag">Strict Necessity</span>
+</div>
+<ul style="font-size: 0.96rem; margin-bottom: var(--space-xs);">
+<li>If premises are true, conclusion <strong>must</strong> be true (impossible to be false).</li>
+<li>Logically inconsistent to assert premises and deny conclusion.</li>
+<li><strong>Indicators:</strong> <em>certainly, definitely, necessarily, entails, logically implies.</em></li>
+<li><strong>Common patterns:</strong> Mathematics, definitions, categorical/hypothetical/disjunctive syllogisms.</li>
+</ul>
+<div class="sticky-note sticky-note--tilt-left" style="transform: rotate(-0.8deg);">
+<div class="sticky-note__title" style="font-size: 1.2rem;">Myth-Buster: Particular → General</div>
+<p style="margin-bottom: 0; font-size: 0.9rem;">
+<em>“Lincoln was President from 1861 to 1865. Therefore, all persons born during Lincoln’s presidency were born in the nineteenth century.”</em><br/>
+<strong>Deductive!</strong> Moves from a particular premise to a general conclusion with strict certainty.
               </p>
-            </div>
-          </article>
-
-          <article class="compare-card compare-card--inductive">
-            <div style="display: flex; justify-content: space-between; align-items: center;">
-              <h4 style="margin: 0; font-size: 1.7rem;">Inductive Arguments</h4>
-              <span class="label-tag label-tag--magenta">Probability</span>
-            </div>
-            <ul style="font-size: 0.96rem; margin-bottom: var(--space-xs);">
-              <li>If premises are true, conclusion is <strong>probably</strong> true (improbable to be false).</li>
-              <li>Conclusion adds new empirical information beyond the premises.</li>
-              <li><strong>Indicators:</strong> <em>probably, likely, plausible, chances are, reasonable to assume.</em></li>
-              <li><strong>Common patterns:</strong> Predictions, analogies, generalisations, authority, signs, causal inferences.</li>
-            </ul>
-            <div class="sticky-note sticky-note--pink" style="transform: rotate(0.8deg);">
-              <div class="sticky-note__title" style="font-size: 1.2rem;">Myth-Buster: General → Particular</div>
-              <p style="margin-bottom: 0; font-size: 0.9rem;">
-                <em>“All of Stephen King’s previous novels have been good. Therefore, Stephen King’s next novel will probably be good.”</em><br>
-                <strong>Inductive!</strong> Moves from a general premise to a particular conclusion only with probability.
+</div>
+</article>
+<article class="compare-card compare-card--inductive">
+<div style="display: flex; justify-content: space-between; align-items: center;">
+<h4 style="margin: 0; font-size: 1.7rem;">Inductive Arguments</h4>
+<span class="label-tag label-tag--magenta">Probability</span>
+</div>
+<ul style="font-size: 0.96rem; margin-bottom: var(--space-xs);">
+<li>If premises are true, conclusion is <strong>probably</strong> true (improbable to be false).</li>
+<li>Conclusion adds new empirical information beyond the premises.</li>
+<li><strong>Indicators:</strong> <em>probably, likely, plausible, chances are, reasonable to assume.</em></li>
+<li><strong>Common patterns:</strong> Predictions, analogies, generalisations, authority, signs, causal inferences.</li>
+</ul>
+<div class="sticky-note sticky-note--pink" style="transform: rotate(0.8deg);">
+<div class="sticky-note__title" style="font-size: 1.2rem;">Myth-Buster: General → Particular</div>
+<p style="margin-bottom: 0; font-size: 0.9rem;">
+<em>“All of Stephen King’s previous novels have been good. Therefore, Stephen King’s next novel will probably be good.”</em><br/>
+<strong>Inductive!</strong> Moves from a general premise to a particular conclusion only with probability.
               </p>
-            </div>
-          </article>
-        </div>
-      </div>
-
-      <!-- Interactive Argument Evaluation Matrix -->
-      <div class="sketch-card" id="evaluator-box">
-        <h3>Interactive Argument Evaluation Lab: Validity, Soundness, Strength &amp; Cogency</h3>
-        <p>
+</div>
+</article>
+</div>
+</div>
+<!-- Interactive Argument Evaluation Matrix -->
+<div class="sketch-card" id="evaluator-box">
+<h3>Interactive Argument Evaluation Lab: Validity, Soundness, Strength &amp; Cogency</h3>
+<p>
           Logicians never rate an argument merely “good” or “bad”. Test how the <strong>inferential claim</strong> and <strong>factual truth</strong> combine by toggling the controls below.
         </p>
-
-        <div class="evaluator-grid">
-          <div style="display: flex; flex-direction: column; gap: var(--space-md);">
-            <div>
-              <span class="field-label" style="display: block; margin-bottom: var(--space-xs);">1. Argument Class</span>
-              <div class="btn-row" role="group" aria-label="Select argument class">
-                <button type="button" class="sketch-btn" id="eval-class-ded" aria-pressed="true" onclick="setEvalClass('deductive')">Deductive</button>
-                <button type="button" class="sketch-btn" id="eval-class-ind" aria-pressed="false" onclick="setEvalClass('inductive')">Inductive</button>
-              </div>
-            </div>
-
-            <div>
-              <span class="field-label" style="display: block; margin-bottom: var(--space-xs);">2. Inferential Link (Assume Premises True)</span>
-              <div class="btn-row" role="group" aria-label="Select inferential strength">
-                <button type="button" class="sketch-btn" id="eval-inf-good" aria-pressed="true" onclick="setEvalInf(true)">Valid / Strong</button>
-                <button type="button" class="sketch-btn" id="eval-inf-bad" aria-pressed="false" onclick="setEvalInf(false)">Invalid / Weak</button>
-              </div>
-            </div>
-
-            <div>
-              <span class="field-label" style="display: block; margin-bottom: var(--space-xs);">3. Factual Claim (Actual Truth of Premises)</span>
-              <div class="btn-row" role="group" aria-label="Select factual premise truth">
-                <button type="button" class="sketch-btn" id="eval-truth-true" aria-pressed="true" onclick="setEvalTruth(true)">All Premises True (+ No Omissions)</button>
-                <button type="button" class="sketch-btn" id="eval-truth-false" aria-pressed="false" onclick="setEvalTruth(false)">False Premise / Key Factor Ignored</button>
-              </div>
-            </div>
-          </div>
-
-          <div class="sketch-card--recessed" style="background: var(--sticky-yellow);">
-            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--space-sm); margin-bottom: var(--space-sm);">
-              <span class="field-label">Diagnosis Result</span>
-              <span class="verdict-stamp verdict-stamp--good" id="eval-stamp">VALID &amp; SOUND</span>
-            </div>
-            <h4 id="eval-headline" style="margin-bottom: var(--space-xs);"></h4>
-            <p id="eval-explanation" style="font-size: 0.95rem;"></p>
-            <div style="background: var(--surface-container-low); border: var(--ink-border-thin); border-radius: var(--rounded); padding: var(--space-sm) var(--space-md);">
-              <span class="field-label" style="color: var(--primary);">Worked Example</span>
-              <p id="eval-example" style="margin-bottom: 0; margin-top: var(--space-xs); font-size: 0.94rem;"></p>
-            </div>
-          </div>
-        </div>
-
-        <div style="margin-top: var(--space-lg);">
-          <h4>Quick-Check Logical Rules (Click each card to test yourself)</h4>
-          <div class="truth-pill-grid">
-            <button type="button" class="truth-flip-btn" onclick="flipTruth(this, 0)">
+<div class="evaluator-grid">
+<div style="display: flex; flex-direction: column; gap: var(--space-md);">
+<div>
+<span class="field-label" style="display: block; margin-bottom: var(--space-xs);">1. Argument Class</span>
+<div aria-label="Select argument class" class="btn-row" role="group">
+<button aria-pressed="true" class="sketch-btn" id="eval-class-ded" onclick="setEvalClass('deductive')" type="button">Deductive</button>
+<button aria-pressed="false" class="sketch-btn" id="eval-class-ind" onclick="setEvalClass('inductive')" type="button">Inductive</button>
+</div>
+</div>
+<div>
+<span class="field-label" style="display: block; margin-bottom: var(--space-xs);">2. Inferential Link (Assume Premises True)</span>
+<div aria-label="Select inferential strength" class="btn-row" role="group">
+<button aria-pressed="true" class="sketch-btn" id="eval-inf-good" onclick="setEvalInf(true)" type="button">Valid / Strong</button>
+<button aria-pressed="false" class="sketch-btn" id="eval-inf-bad" onclick="setEvalInf(false)" type="button">Invalid / Weak</button>
+</div>
+</div>
+<div>
+<span class="field-label" style="display: block; margin-bottom: var(--space-xs);">3. Factual Claim (Actual Truth of Premises)</span>
+<div aria-label="Select factual premise truth" class="btn-row" role="group">
+<button aria-pressed="true" class="sketch-btn" id="eval-truth-true" onclick="setEvalTruth(true)" type="button">All Premises True (+ No Omissions)</button>
+<button aria-pressed="false" class="sketch-btn" id="eval-truth-false" onclick="setEvalTruth(false)" type="button">False Premise / Key Factor Ignored</button>
+</div>
+</div>
+</div>
+<div class="sketch-card--recessed" style="background: var(--sticky-yellow);">
+<div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--space-sm); margin-bottom: var(--space-sm);">
+<span class="field-label">Diagnosis Result</span>
+<span class="verdict-stamp verdict-stamp--good" id="eval-stamp">VALID &amp; SOUND</span>
+</div>
+<h4 id="eval-headline" style="margin-bottom: var(--space-xs);"></h4>
+<p id="eval-explanation" style="font-size: 0.95rem;"></p>
+<div style="background: var(--surface-container-low); border: var(--ink-border-thin); border-radius: var(--rounded); padding: var(--space-sm) var(--space-md);">
+<span class="field-label" style="color: var(--primary);">Worked Example</span>
+<p id="eval-example" style="margin-bottom: 0; margin-top: var(--space-xs); font-size: 0.94rem;"></p>
+</div>
+</div>
+</div>
+<div style="margin-top: var(--space-lg);">
+<h4>Quick-Check Logical Rules (Click each card to test yourself)</h4>
+<div class="truth-pill-grid">
+<button class="truth-flip-btn" onclick="flipTruth(this, 0)" type="button">
               All invalid arguments are unsound.
               <span class="truth-flip-btn__answer">Click to reveal</span>
-            </button>
-            <button type="button" class="truth-flip-btn" onclick="flipTruth(this, 1)">
+</button>
+<button class="truth-flip-btn" onclick="flipTruth(this, 1)" type="button">
               All valid arguments are sound.
               <span class="truth-flip-btn__answer">Click to reveal</span>
-            </button>
-            <button type="button" class="truth-flip-btn" onclick="flipTruth(this, 2)">
+</button>
+<button class="truth-flip-btn" onclick="flipTruth(this, 2)" type="button">
               All strong arguments are cogent.
               <span class="truth-flip-btn__answer">Click to reveal</span>
-            </button>
-            <button type="button" class="truth-flip-btn" onclick="flipTruth(this, 3)">
+</button>
+<button class="truth-flip-btn" onclick="flipTruth(this, 3)" type="button">
               All sound arguments have a true conclusion.
               <span class="truth-flip-btn__answer">Click to reveal</span>
-            </button>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- CHAPTER 3: LOGIC, LANGUAGE & DEFINITIONS -->
-    <section class="chapter-section" id="ch3">
-      <div class="chapter-header">
-        <div>
-          <span class="label-tag">Chapter Three · Meaning &amp; Precision</span>
-          <h2>Logic, Language &amp; The Art of Definition</h2>
-          <p class="chapter-lead">
+</button>
+</div>
+</div>
+</div>
+</section>
+<!-- CHAPTER 3: LOGIC, LANGUAGE & DEFINITIONS -->
+<section class="chapter-section" id="ch3">
+<div class="chapter-header">
+<div>
+<span class="label-tag">Chapter Three · Meaning &amp; Precision</span>
+<h2>Logic, Language &amp; The Art of Definition</h2>
+<p class="chapter-lead">
             Arguments are built from statements, and statements from words. Before evaluating an argument, we must separate factual information from emotional persuasion, clarify vague or ambiguous wording, and anchor key terms with sound definitions.
           </p>
-        </div>
-        <svg class="doodle" width="66" height="50" viewBox="0 0 66 50" aria-hidden="true">
-          <path class="doodle-stroke" stroke-width="2.2" d="M8,36 C8,18 22,8 36,12 C50,16 54,28 46,36 C38,44 22,40 16,38 L8,44 L11,36" />
-          <path class="doodle-stroke--pink" stroke-width="2" d="M21,22 L39,22 M21,29 L33,29" />
-        </svg>
-      </div>
-
-      <!-- Interactive Cognitive vs Emotive Lens -->
-      <div class="sketch-card sketch-card--pink">
-        <h3>Language Functions: Disarming the Emotive “Steamroller”</h3>
-        <p>
+</div>
+<svg aria-hidden="true" class="doodle" height="50" viewbox="0 0 66 50" width="66">
+<path class="doodle-stroke" d="M8,36 C8,18 22,8 36,12 C50,16 54,28 46,36 C38,44 22,40 16,38 L8,44 L11,36" stroke-width="2.2"></path>
+<path class="doodle-stroke--pink" d="M21,22 L39,22 M21,29 L33,29" stroke-width="2"></path>
+</svg>
+</div>
+<!-- Interactive Cognitive vs Emotive Lens -->
+<div class="sketch-card sketch-card--pink">
+<h3>Language Functions: Disarming the Emotive “Steamroller”</h3>
+<p>
           Language serves <strong>cognitive</strong> (informative), <strong>emotive</strong> (expressive), and <strong>directive</strong> (commanding) functions. Emotively charged statements pack hidden <strong>value claims</strong> behind vivid adjectives that can paralyse logical scrutiny. Switch lenses below:
         </p>
-
-        <div class="btn-row" role="group" aria-label="Language lens selector" style="margin-bottom: var(--space-md);">
-          <button type="button" class="sketch-btn" aria-pressed="true" onclick="selectLanguageMode('cognitive', this)">Cognitive (Factual)</button>
-          <button type="button" class="sketch-btn" aria-pressed="false" onclick="selectLanguageMode('emotive', this)">Emotively Charged</button>
-          <button type="button" class="sketch-btn" aria-pressed="false" onclick="selectLanguageMode('extracted', this)">Disengaged Value Claim</button>
-        </div>
-
-        <div class="passage-box" id="language-lens-output"></div>
-
-        <div class="two-col-equal" style="margin-top: var(--space-md);">
-          <div class="sketch-card--recessed">
-            <h4>Cognitive Defect 1: Vagueness</h4>
-            <p style="margin-bottom: 0; font-size: 0.94rem;">
+<div aria-label="Language lens selector" class="btn-row" role="group" style="margin-bottom: var(--space-md);">
+<button aria-pressed="true" class="sketch-btn" onclick="selectLanguageMode('cognitive', this)" type="button">Cognitive (Factual)</button>
+<button aria-pressed="false" class="sketch-btn" onclick="selectLanguageMode('emotive', this)" type="button">Emotively Charged</button>
+<button aria-pressed="false" class="sketch-btn" onclick="selectLanguageMode('extracted', this)" type="button">Disengaged Value Claim</button>
+</div>
+<div class="passage-box" id="language-lens-output"></div>
+<div class="two-col-equal" style="margin-top: var(--space-md);">
+<div class="sketch-card--recessed">
+<h4>Cognitive Defect 1: Vagueness</h4>
+<p style="margin-bottom: 0; font-size: 0.94rem;">
               An expression is <strong>vague</strong> when borderline cases make it impossible to tell whether it applies — allowing a continuous, hazy range (e.g., <em>“fresh”</em>, <em>“polluted”</em>, <em>“rich”</em>, <em>“excessive”</em>, <em>“normal”</em>).
             </p>
-          </div>
-          <div class="sketch-card--recessed">
-            <h4>Cognitive Defect 2: Ambiguity</h4>
-            <p style="margin-bottom: 0; font-size: 0.94rem;">
+</div>
+<div class="sketch-card--recessed">
+<h4>Cognitive Defect 2: Ambiguity</h4>
+<p style="margin-bottom: 0; font-size: 0.94rem;">
               An expression is <strong>ambiguous</strong> when it admits two or more distinct, discrete meanings in the same context (e.g., <em>“plant”</em> meaning factory vs. living organism, or tangled grammar).
             </p>
-          </div>
-        </div>
-      </div>
-
-      <!-- Intension vs Extension Interactive Ladder -->
-      <div class="sketch-card">
-        <h3>Intension vs. Extension: The Inverse Ladder</h3>
-        <p>
+</div>
+</div>
+</div>
+<!-- Intension vs Extension Interactive Ladder -->
+<div class="sketch-card">
+<h3>Intension vs. Extension: The Inverse Ladder</h3>
+<p>
           Every general term has two kinds of meaning: <strong>intension</strong> (connotation — the set of attributes a thing must have) and <strong>extension</strong> (denotation — the actual members in the world). Step along the term chain below to watch them move in opposite directions:
         </p>
-
-        <div class="ladder-steps" role="group" aria-label="Intension and extension ladder" style="margin-bottom: var(--space-md);">
-          <button type="button" class="ladder-btn" aria-pressed="true" onclick="selectLadder(0, this)">1. Animal</button>
-          <span aria-hidden="true">→</span>
-          <button type="button" class="ladder-btn" aria-pressed="false" onclick="selectLadder(1, this)">2. Mammal</button>
-          <span aria-hidden="true">→</span>
-          <button type="button" class="ladder-btn" aria-pressed="false" onclick="selectLadder(2, this)">3. Feline</button>
-          <span aria-hidden="true">→</span>
-          <button type="button" class="ladder-btn" aria-pressed="false" onclick="selectLadder(3, this)">4. Domestic Cat</button>
-          <span aria-hidden="true">→</span>
-          <button type="button" class="ladder-btn" aria-pressed="false" onclick="selectLadder(4, this)">5. Ginger Tabby</button>
-        </div>
-
-        <div class="two-col-equal">
-          <div class="sketch-card--recessed">
-            <div style="display: flex; justify-content: space-between; margin-bottom: var(--space-xs);">
-              <strong>Intension (Attributes)</strong>
-              <span id="ladder-int-pct" style="font-family: var(--font-label); font-size: var(--label-size);">20%</span>
-            </div>
-            <div class="meter-bar-track" style="margin-bottom: var(--space-sm);">
-              <div class="meter-bar-fill meter-bar-fill--intension" id="ladder-int-bar" style="width: 20%;"></div>
-            </div>
-            <p id="ladder-int-desc" style="margin-bottom: 0; font-size: 0.94rem;"></p>
-          </div>
-
-          <div class="sketch-card--recessed">
-            <div style="display: flex; justify-content: space-between; margin-bottom: var(--space-xs);">
-              <strong>Extension (Members)</strong>
-              <span id="ladder-ext-pct" style="font-family: var(--font-label); font-size: var(--label-size);">100%</span>
-            </div>
-            <div class="meter-bar-track" style="margin-bottom: var(--space-sm);">
-              <div class="meter-bar-fill meter-bar-fill--extension" id="ladder-ext-bar" style="width: 100%;"></div>
-            </div>
-            <p id="ladder-ext-desc" style="margin-bottom: 0; font-size: 0.94rem;"></p>
-          </div>
-        </div>
-      </div>
-
-      <!-- Types & Techniques of Definition -->
-      <div class="two-col-equal">
-        <div class="sketch-card--recessed">
-          <h4>5 Purposes / Types of Definitions</h4>
-          <ul style="font-size: 0.94rem; margin-bottom: 0;">
-            <li><strong>Stipulative:</strong> Assigns a brand-new meaning to a coined or adapted term.</li>
-            <li><strong>Lexical:</strong> Reports the standard dictionary usage of an existing word.</li>
-            <li><strong>Precising:</strong> Reduces vagueness in legal, scientific, or policy contexts (e.g., defining “poor”).</li>
-            <li><strong>Theoretical:</strong> Encapsulates a scientific or philosophical theory (e.g., “heat” as mean kinetic energy).</li>
-            <li><strong>Persuasive:</strong> Frames a term emotively to sway attitudes (e.g., defining “taxation” as “legalised theft”).</li>
-          </ul>
-        </div>
-
-        <div class="sketch-card--recessed">
-          <h4>Definitional Techniques &amp; Lexical Criteria</h4>
-          <p style="font-size: 0.94rem; margin-bottom: var(--space-xs);">
-            <strong>Extensional (Denotative):</strong> Demonstrative (pointing), Enumerative (listing examples), or by Subclass.<br>
-            <strong>Intensional (Connotative):</strong> Synonymous, Etymological, Operational (measurement test), or <strong>Genus &amp; Difference</strong> (class + distinguishing feature).
+<div aria-label="Intension and extension ladder" class="ladder-steps" role="group" style="margin-bottom: var(--space-md);">
+<button aria-pressed="true" class="ladder-btn" onclick="selectLadder(0, this)" type="button">1. Animal</button>
+<span aria-hidden="true">→</span>
+<button aria-pressed="false" class="ladder-btn" onclick="selectLadder(1, this)" type="button">2. Mammal</button>
+<span aria-hidden="true">→</span>
+<button aria-pressed="false" class="ladder-btn" onclick="selectLadder(2, this)" type="button">3. Feline</button>
+<span aria-hidden="true">→</span>
+<button aria-pressed="false" class="ladder-btn" onclick="selectLadder(3, this)" type="button">4. Domestic Cat</button>
+<span aria-hidden="true">→</span>
+<button aria-pressed="false" class="ladder-btn" onclick="selectLadder(4, this)" type="button">5. Ginger Tabby</button>
+</div>
+<div class="two-col-equal">
+<div class="sketch-card--recessed">
+<div style="display: flex; justify-content: space-between; margin-bottom: var(--space-xs);">
+<strong>Intension (Attributes)</strong>
+<span id="ladder-int-pct" style="font-family: var(--font-label); font-size: var(--label-size);">20%</span>
+</div>
+<div class="meter-bar-track" style="margin-bottom: var(--space-sm);">
+<div class="meter-bar-fill meter-bar-fill--intension" id="ladder-int-bar" style="width: 20%;"></div>
+</div>
+<p id="ladder-int-desc" style="margin-bottom: 0; font-size: 0.94rem;"></p>
+</div>
+<div class="sketch-card--recessed">
+<div style="display: flex; justify-content: space-between; margin-bottom: var(--space-xs);">
+<strong>Extension (Members)</strong>
+<span id="ladder-ext-pct" style="font-family: var(--font-label); font-size: var(--label-size);">100%</span>
+</div>
+<div class="meter-bar-track" style="margin-bottom: var(--space-sm);">
+<div class="meter-bar-fill meter-bar-fill--extension" id="ladder-ext-bar" style="width: 100%;"></div>
+</div>
+<p id="ladder-ext-desc" style="margin-bottom: 0; font-size: 0.94rem;"></p>
+</div>
+</div>
+</div>
+<!-- Types & Techniques of Definition -->
+<div class="two-col-equal">
+<div class="sketch-card--recessed">
+<h4>5 Purposes / Types of Definitions</h4>
+<ul style="font-size: 0.94rem; margin-bottom: 0;">
+<li><strong>Stipulative:</strong> Assigns a brand-new meaning to a coined or adapted term.</li>
+<li><strong>Lexical:</strong> Reports the standard dictionary usage of an existing word.</li>
+<li><strong>Precising:</strong> Reduces vagueness in legal, scientific, or policy contexts (e.g., defining “poor”).</li>
+<li><strong>Theoretical:</strong> Encapsulates a scientific or philosophical theory (e.g., “heat” as mean kinetic energy).</li>
+<li><strong>Persuasive:</strong> Frames a term emotively to sway attitudes (e.g., defining “taxation” as “legalised theft”).</li>
+</ul>
+</div>
+<div class="sketch-card--recessed">
+<h4>Definitional Techniques &amp; Lexical Criteria</h4>
+<p style="font-size: 0.94rem; margin-bottom: var(--space-xs);">
+<strong>Extensional (Denotative):</strong> Demonstrative (pointing), Enumerative (listing examples), or by Subclass.<br/>
+<strong>Intensional (Connotative):</strong> Synonymous, Etymological, Operational (measurement test), or <strong>Genus &amp; Difference</strong> (class + distinguishing feature).
           </p>
-          <p style="font-size: 0.92rem; margin-bottom: 0; background: var(--sticky-blue); padding: var(--space-sm); border-radius: var(--rounded);">
-            <strong>Lexical Checklist:</strong> Avoid circularity; be neither too broad nor too narrow; state affirmatively when possible; avoid obscure or figurative language.
+<p style="font-size: 0.92rem; margin-bottom: 0; background: var(--sticky-blue); padding: var(--space-sm); border-radius: var(--rounded);">
+<strong>Lexical Checklist:</strong> Avoid circularity; be neither too broad nor too narrow; state affirmatively when possible; avoid obscure or figurative language.
           </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- CHAPTER 4: CRITICAL THINKING STANDARDS & BARRIERS -->
-    <section class="chapter-section" id="ch4">
-      <div class="chapter-header">
-        <div>
-          <span class="label-tag">Chapter Four · Habits of Mind</span>
-          <h2>Standards &amp; Barriers of Critical Thinking</h2>
-          <p class="chapter-lead">
+</div>
+</div>
+</section>
+<!-- CHAPTER 4: CRITICAL THINKING STANDARDS & BARRIERS -->
+<section class="chapter-section" id="ch4">
+<div class="chapter-header">
+<div>
+<span class="label-tag">Chapter Four · Habits of Mind</span>
+<h2>Standards &amp; Barriers of Critical Thinking</h2>
+<p class="chapter-lead">
             Critical thinking is reasonable, reflective, responsible, and skilful thinking aimed at deciding what to believe or do. Good reasoning depends as much on intellectual character as on formal rules.
           </p>
-        </div>
-      </div>
-
-      <div class="two-col-asymmetric">
-        <div class="sketch-card">
-          <h3>Four Criteria of a Good Argument</h3>
-          <div class="sketch-table-wrap">
-            <table class="sketch-table">
-              <thead>
-                <tr>
-                  <th>Criterion</th>
-                  <th>Question to Ask</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td><strong>1. Relevance</strong></td>
-                  <td>Does accepting the premise count in favour of the conclusion’s truth?</td>
-                </tr>
-                <tr>
-                  <td><strong>2. Acceptability</strong></td>
-                  <td>Would a rational, sceptical thinker agree to the premise without needing further proof?</td>
-                </tr>
-                <tr>
-                  <td><strong>3. Sufficiency</strong></td>
-                  <td>Are the premises adequate in number, kind, and weight to establish the conclusion?</td>
-                </tr>
-                <tr>
-                  <td><strong>4. Rebuttal</strong></td>
-                  <td>Does the argument anticipate and refute the strongest counter-arguments?</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-
-        <div class="sketch-card sketch-card--alt">
-          <h3>Critical vs. Uncritical Thinker Traits</h3>
-          <div class="btn-row" role="group" aria-label="Toggle thinker traits" style="margin-bottom: var(--space-md);">
-            <button type="button" class="sketch-btn" aria-pressed="true" onclick="selectTraits('critical', this)">Critical Thinker</button>
-            <button type="button" class="sketch-btn" aria-pressed="false" onclick="selectTraits('uncritical', this)">Uncritical Thinker</button>
-            <button type="button" class="sketch-btn" aria-pressed="false" onclick="selectTraits('barriers', this)">5 Common Barriers</button>
-          </div>
-          <div id="traits-output" style="font-size: 0.96rem;"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- CHAPTER 5: FORMAL & 22 INFORMAL FALLACIES -->
-    <section class="chapter-section" id="ch5">
-      <div class="chapter-header">
-        <div>
-          <span class="label-tag label-tag--magenta">Chapter Five · Reasoning Traps</span>
-          <h2>Formal Defects &amp; All 22 Informal Fallacies</h2>
-          <p class="chapter-lead">
+</div>
+</div>
+<div class="two-col-asymmetric">
+<div class="sketch-card">
+<h3>Four Criteria of a Good Argument</h3>
+<div class="sketch-table-wrap">
+<table class="sketch-table">
+<thead>
+<tr>
+<th>Criterion</th>
+<th>Question to Ask</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>1. Relevance</strong></td>
+<td>Does accepting the premise count in favour of the conclusion’s truth?</td>
+</tr>
+<tr>
+<td><strong>2. Acceptability</strong></td>
+<td>Would a rational, sceptical thinker agree to the premise without needing further proof?</td>
+</tr>
+<tr>
+<td><strong>3. Sufficiency</strong></td>
+<td>Are the premises adequate in number, kind, and weight to establish the conclusion?</td>
+</tr>
+<tr>
+<td><strong>4. Rebuttal</strong></td>
+<td>Does the argument anticipate and refute the strongest counter-arguments?</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="sketch-card sketch-card--alt">
+<h3>Critical vs. Uncritical Thinker Traits</h3>
+<div aria-label="Toggle thinker traits" class="btn-row" role="group" style="margin-bottom: var(--space-md);">
+<button aria-pressed="true" class="sketch-btn" onclick="selectTraits('critical', this)" type="button">Critical Thinker</button>
+<button aria-pressed="false" class="sketch-btn" onclick="selectTraits('uncritical', this)" type="button">Uncritical Thinker</button>
+<button aria-pressed="false" class="sketch-btn" onclick="selectTraits('barriers', this)" type="button">5 Common Barriers</button>
+</div>
+<div id="traits-output" style="font-size: 0.96rem;"></div>
+</div>
+</div>
+</section>
+<!-- CHAPTER 5: FORMAL & 22 INFORMAL FALLACIES -->
+<section class="chapter-section" id="ch5">
+<div class="chapter-header">
+<div>
+<span class="label-tag label-tag--magenta">Chapter Five · Reasoning Traps</span>
+<h2>Formal Defects &amp; All 22 Informal Fallacies</h2>
+<p class="chapter-lead">
             A fallacy is a logical defect (other than merely false premises) that makes a bad argument appear persuasive. Filter all twenty-two informal fallacies below by family or keyword.
           </p>
-        </div>
-        <svg class="doodle" width="66" height="50" viewBox="0 0 66 50" aria-hidden="true">
-          <path class="doodle-stroke--pink" stroke-width="2.3" d="M33,6 L58,44 L8,44 Z" />
-          <path class="doodle-stroke--ink" stroke-width="2.5" d="M33,19 L33,31" />
-          <circle cx="33" cy="37" r="1.8" class="doodle-stroke--ink" stroke-width="2" />
-        </svg>
-      </div>
-
-      <!-- Formal vs Informal Comparison Cards -->
-      <div class="two-col-equal">
-        <div class="compare-card compare-card--deductive">
-          <div style="display: flex; justify-content: space-between; align-items: center;">
-            <h3 style="margin: 0;">Formal Fallacies</h3>
-            <span class="label-tag">Structural Error</span>
-          </div>
-          <p style="margin-bottom: var(--space-xs); font-size: 0.95rem;">
+</div>
+<svg aria-hidden="true" class="doodle" height="50" viewbox="0 0 66 50" width="66">
+<path class="doodle-stroke--pink" d="M33,6 L58,44 L8,44 Z" stroke-width="2.3"></path>
+<path class="doodle-stroke--ink" d="M33,19 L33,31" stroke-width="2.5"></path>
+<circle class="doodle-stroke--ink" cx="33" cy="37" r="1.8" stroke-width="2"></circle>
+</svg>
+</div>
+<!-- Formal vs Informal Comparison Cards -->
+<div class="two-col-equal">
+<div class="compare-card compare-card--deductive">
+<div style="display: flex; justify-content: space-between; align-items: center;">
+<h3 style="margin: 0;">Formal Fallacies</h3>
+<span class="label-tag">Structural Error</span>
+</div>
+<p style="margin-bottom: var(--space-xs); font-size: 0.95rem;">
             Found <strong>only in deductive arguments</strong>. Identifiable by inspecting the abstract arrangement of terms — always invalid regardless of subject matter.
           </p>
-          <p style="margin-bottom: 0; font-size: 0.9rem; background: var(--surface-container); padding: var(--space-sm); border-radius: var(--rounded);">
-            <strong>Example:</strong> <em>All tigers are animals. All mammals are animals. Therefore, all tigers are mammals.</em> (Invalid form: <code>All A are B; All C are B; ∴ All A are C</code> — even though all three lines happen to be true!)
+<p style="margin-bottom: 0; font-size: 0.9rem; background: var(--surface-container); padding: var(--space-sm); border-radius: var(--rounded);">
+<strong>Example:</strong> <em>All tigers are animals. All mammals are animals. Therefore, all tigers are mammals.</em> (Invalid form: <code>All A are B; All C are B; ∴ All A are C</code> — even though all three lines happen to be true!)
           </p>
-        </div>
-
-        <div class="compare-card compare-card--inductive">
-          <div style="display: flex; justify-content: space-between; align-items: center;">
-            <h3 style="margin: 0;">Informal Fallacies</h3>
-            <span class="label-tag label-tag--magenta">Content &amp; Language Error</span>
-          </div>
-          <p style="margin-bottom: var(--space-xs); font-size: 0.95rem;">
+</div>
+<div class="compare-card compare-card--inductive">
+<div style="display: flex; justify-content: space-between; align-items: center;">
+<h3 style="margin: 0;">Informal Fallacies</h3>
+<span class="label-tag label-tag--magenta">Content &amp; Language Error</span>
+</div>
+<p style="margin-bottom: var(--space-xs); font-size: 0.95rem;">
             Occur in both deductive and inductive reasoning. Often wear a <strong>valid-looking mask</strong>; detected only by analysing word meanings, evidence, or hidden assumptions.
           </p>
-          <p style="margin-bottom: 0; font-size: 0.9rem; background: var(--surface-container); padding: var(--space-sm); border-radius: var(--rounded);">
-            <strong>Example:</strong> <em>All factories are plants. All plants contain chlorophyll. Therefore, all factories contain chlorophyll.</em> (Looks valid in form, yet fails via <strong>Equivocation</strong> on “plant”.)
+<p style="margin-bottom: 0; font-size: 0.9rem; background: var(--surface-container); padding: var(--space-sm); border-radius: var(--rounded);">
+<strong>Example:</strong> <em>All factories are plants. All plants contain chlorophyll. Therefore, all factories contain chlorophyll.</em> (Looks valid in form, yet fails via <strong>Equivocation</strong> on “plant”.)
           </p>
-        </div>
-      </div>
-
-      <!-- Filter Toolbar for the 22 Informal Fallacies -->
-      <div class="filter-toolbar">
-        <div class="field-group">
-          <label class="field-label" for="fallacy-search">Search Fallacy or Clue</label>
-          <input class="sketch-input" id="fallacy-search" type="search" placeholder="e.g. straw man, authority, ambiguity…" oninput="filterFallacies()">
-        </div>
-        <div style="flex: 2 1 380px;">
-          <span class="field-label" style="display: block; margin-bottom: var(--space-xs);">Filter by Family (<span id="fallacy-count">22</span> shown)</span>
-          <div class="btn-row" role="group" aria-label="Filter informal fallacies by family">
-            <button type="button" class="sketch-btn" aria-pressed="true" onclick="setFallacyCat('all', this)">All (22)</button>
-            <button type="button" class="sketch-btn" aria-pressed="false" onclick="setFallacyCat('relevance', this)">Relevance (8)</button>
-            <button type="button" class="sketch-btn" aria-pressed="false" onclick="setFallacyCat('weak', this)">Weak Induction (6)</button>
-            <button type="button" class="sketch-btn" aria-pressed="false" onclick="setFallacyCat('presumption', this)">Presumption (4)</button>
-            <button type="button" class="sketch-btn" aria-pressed="false" onclick="setFallacyCat('ambiguity', this)">Ambiguity (2)</button>
-            <button type="button" class="sketch-btn" aria-pressed="false" onclick="setFallacyCat('analogy', this)">Grammatical Analogy (2)</button>
-          </div>
-        </div>
-      </div>
-
-      <div class="fallacy-grid" id="fallacy-grid"></div>
-    </section>
-
-    <!-- DIAGNOSTIC PRACTICE BENCH -->
-    <section class="chapter-section" id="bench" style="border-bottom: none;">
-      <div class="chapter-header">
-        <div>
-          <span class="label-tag label-tag--ink">Interactive Synthesis · Self-Check</span>
-          <h2>The Diagnostic Sketchbook Bench</h2>
-          <p class="chapter-lead">
+</div>
+</div>
+<!-- Filter Toolbar for the 22 Informal Fallacies -->
+<div class="filter-toolbar">
+<div class="field-group">
+<label class="field-label" for="fallacy-search">Search Fallacy or Clue</label>
+<input class="sketch-input" id="fallacy-search" oninput="filterFallacies()" placeholder="e.g. straw man, authority, ambiguity…" type="search"/>
+</div>
+<div style="flex: 2 1 380px;">
+<span class="field-label" style="display: block; margin-bottom: var(--space-xs);">Filter by Family (<span id="fallacy-count">22</span> shown)</span>
+<div aria-label="Filter informal fallacies by family" class="btn-row" role="group">
+<button aria-pressed="true" class="sketch-btn" onclick="setFallacyCat('all', this)" type="button">All (22)</button>
+<button aria-pressed="false" class="sketch-btn" onclick="setFallacyCat('relevance', this)" type="button">Relevance (8)</button>
+<button aria-pressed="false" class="sketch-btn" onclick="setFallacyCat('weak', this)" type="button">Weak Induction (6)</button>
+<button aria-pressed="false" class="sketch-btn" onclick="setFallacyCat('presumption', this)" type="button">Presumption (4)</button>
+<button aria-pressed="false" class="sketch-btn" onclick="setFallacyCat('ambiguity', this)" type="button">Ambiguity (2)</button>
+<button aria-pressed="false" class="sketch-btn" onclick="setFallacyCat('analogy', this)" type="button">Grammatical Analogy (2)</button>
+</div>
+</div>
+</div>
+<div class="fallacy-grid" id="fallacy-grid"></div>
+</section>
+<!-- DIAGNOSTIC PRACTICE BENCH -->
+<section class="chapter-section" id="bench" style="border-bottom: none;">
+<div class="chapter-header">
+<div>
+<span class="label-tag label-tag--ink">Interactive Synthesis · Self-Check</span>
+<h2>The Diagnostic Sketchbook Bench</h2>
+<p class="chapter-lead">
             Put Chapters 1–5 to work. Diagnose six compact reasoning problems covering argument recognition, deductive soundness, language traps, and informal fallacies.
           </p>
-        </div>
-        <div class="btn-row">
-          <span class="label-tag" id="quiz-score-tag">Score: 0 / 6</span>
-          <button type="button" class="sketch-btn sketch-btn--danger" id="quiz-reset-btn" onclick="resetQuiz(this)">Reset Bench</button>
-        </div>
-      </div>
-
-      <div class="card-grid" id="quiz-grid"></div>
-    </section>
-
-    <footer>
-      <p style="margin-bottom: 0;">
+</div>
+<div class="btn-row">
+<span class="label-tag" id="quiz-score-tag">Score: 0 / 6</span>
+<button class="sketch-btn sketch-btn--danger" id="quiz-reset-btn" onclick="resetQuiz(this)" type="button">Reset Bench</button>
+</div>
+</div>
+<div class="card-grid" id="quiz-grid"></div>
+</section>
+<footer>
+<p style="margin-bottom: 0;">
         Synthesised from lecture notes on <em>Logic and Critical Thinking</em> (Chapters 1–5): Defining Philosophy &amp; Pre-Socratics, Basic Concepts in Argument, Logic &amp; Language, Principles of Critical Thinking, and Informal Fallacies.
       </p>
-    </footer>
-
-    <!-- Closing contact panel — mirrors the sketchbook contact strip at the top -->
-    <section class="owner-contact" aria-label="Contact the website owner at the end of the website" style="margin-top: var(--space-lg); margin-bottom: 0;">
-      <span class="owner-contact__label">Questions or Feedback? · Contact Owner</span>
-      <a class="owner-contact__link" href="https://t.me/ephrem_star" target="_blank" rel="noopener noreferrer" aria-label="Contact the owner on Telegram at ephrem_star">
-        <span aria-hidden="true">✉</span> @ephrem_star
+</footer>
+<!-- Closing contact panel — mirrors the sketchbook contact strip at the top -->
+<section aria-label="Contact the website owner at the end of the website" class="owner-contact" style="margin-top: var(--space-lg); margin-bottom: 0;">
+<span class="owner-contact__label">Questions or Feedback? · Contact Owner</span>
+<a aria-label="Contact the owner on Telegram at ephrem_star" class="owner-contact__link" href="https://t.me/ephrem_star" rel="noopener noreferrer" target="_blank">
+<span aria-hidden="true">✉</span> @ephrem_star
       </a>
-    </section>
-  </main>
+</section>
+</main>
 
-  <script>
+
+</div>
+<script>
+(function(){
+  const views = ['intro','choose','learning'];
+  window.showSiteView = function(name){
+    if (!views.includes(name)) name = 'intro';
+    views.forEach(function(view){
+      const node = document.getElementById(view + '-view');
+      const active = view === name;
+      node.hidden = !active;
+      node.classList.toggle('is-active', active);
+    });
+    if (name !== 'learning') window.scrollTo({top:0, behavior:'instant'});
+    if (name === 'learning') window.scrollTo(0,0);
+    history.replaceState(null, '', '#' + name);
+  };
+  document.addEventListener('click', function(event){
+    const link = event.target.closest('a[data-view]');
+    if (!link) return;
+    event.preventDefault();
+    window.showSiteView(link.getAttribute('data-view'));
+  });
+  const hash = location.hash.replace('#','');
+  if (views.includes(hash) && hash !== 'intro') window.showSiteView(hash);
+})();
+</script>
+<script>
+window.setTimeout(function(){ window.showSiteView('choose'); }, 4200);
+</script>
+<script>
+
+ const about=document.getElementById('aboutPanel'); const button=document.getElementById('aboutButton');
+ function toggleAbout(open){about.classList.toggle('open',open);about.setAttribute('aria-hidden',String(!open));button.setAttribute('aria-expanded',String(open));button.textContent=open?'Hide Details':'Discover More';if(open)about.scrollIntoView({behavior:'smooth',block:'nearest'});}
+ button.addEventListener('click',()=>toggleAbout(!about.classList.contains('open')));document.getElementById('closeAbout').addEventListener('click',()=>toggleAbout(false));
+
+</script>
+<script>
+
     /* =====================================================================
        DATA TABLES (All strings use backticks per defensive_js.md)
        ===================================================================== */
@@ -2290,6 +2403,147 @@
       filterFallacies();
       renderQuiz();
     });
-  </script>
+  
+</script>
+
+
+<script>
+(function(){
+  'use strict';
+  const STORE_KEY='ephremVisitorProfile_v2';
+  const registrationOverlay=document.getElementById('registrationOverlay');
+  const accountInfoOverlay=document.getElementById('accountInfoOverlay');
+  const form=document.getElementById('visitorRegistrationForm');
+  const status=document.getElementById('registrationStatus');
+  const submit=document.getElementById('visitorSubmit');
+  const bar=document.getElementById('accountBar');
+  const nameInput=document.getElementById('visitorFullName');
+  const phoneInput=document.getElementById('visitorPhone');
+  let editing=false;
+  let memoryProfile=null;
+
+  function readProfile(){
+    try {
+      const raw=window.localStorage.getItem(STORE_KEY);
+      if(raw) return JSON.parse(raw);
+    } catch(err) { /* Some file:// and private browsing contexts block localStorage. */ }
+    try {
+      const raw=window.sessionStorage.getItem(STORE_KEY);
+      if(raw) return JSON.parse(raw);
+    } catch(err) { /* Fall back to this page session. */ }
+    return memoryProfile;
+  }
+  function writeProfile(profile){
+    memoryProfile=profile;
+    try { window.localStorage.setItem(STORE_KEY,JSON.stringify(profile)); return 'local'; }
+    catch(err) {
+      try { window.sessionStorage.setItem(STORE_KEY,JSON.stringify(profile)); return 'session'; }
+      catch(err2) { return 'memory'; }
+    }
+  }
+  function showProfile(profile){
+    if(!profile)return;
+    const name=String(profile.name||'Visitor').trim()||'Visitor';
+    document.getElementById('profileNameLabel').textContent=name;
+    document.getElementById('profileInitial').textContent=(name.charAt(0)||'?').toUpperCase();
+    document.getElementById('savedProfileName').textContent=name;
+    document.getElementById('savedProfilePhone').textContent=String(profile.phone||'');
+    bar.classList.add('visible');
+  }
+  function openOverlay(node){node.classList.add('open');}
+  function closeOverlay(node){node.classList.remove('open');}
+  function askForDetails(profile){
+    editing=!!profile;
+    document.getElementById('registrationTitle').textContent=profile?'Update Your Profile':'Create Your Visitor Profile';
+    submit.textContent=profile?'Save Changes':'Submit & Continue';
+    nameInput.value=profile?profile.name:'';
+    phoneInput.value=profile?profile.phone:'';
+    status.textContent=''; status.className='account-status';
+    openOverlay(registrationOverlay);
+    window.setTimeout(()=>nameInput.focus(),80);
+  }
+  function validPhone(value){return value.replace(/[\s()+.-]/g,'').length>=7;}
+
+  const existing=readProfile();
+  if(existing && existing.name && existing.phone){showProfile(existing);}
+  else {askForDetails(null);}
+
+  document.getElementById('accountInfoBtn').addEventListener('click',()=>{
+    const profile=readProfile(); if(profile){showProfile(profile);openOverlay(accountInfoOverlay);}
+  });
+  document.getElementById('profileNameBtn').addEventListener('click',()=>{
+    const profile=readProfile(); if(profile){showProfile(profile);openOverlay(accountInfoOverlay);}
+  });
+  document.getElementById('closeAccountInfo').addEventListener('click',()=>closeOverlay(accountInfoOverlay));
+  document.getElementById('editAccountBtn').addEventListener('click',()=>{
+    closeOverlay(accountInfoOverlay);askForDetails(readProfile());
+  });
+  [registrationOverlay,accountInfoOverlay].forEach(overlay=>overlay.addEventListener('click',event=>{
+    if(event.target===overlay && overlay===accountInfoOverlay)closeOverlay(overlay);
+  }));
+
+  form.addEventListener('submit',async function(event){
+    event.preventDefault();
+    const name=nameInput.value.trim();
+    const phone=phoneInput.value.trim();
+    if(name.length<2){status.textContent='Please enter your full name.';nameInput.focus();return;}
+    if(!validPhone(phone)){status.textContent='Please enter a valid phone number.';phoneInput.focus();return;}
+
+    submit.disabled=true;
+    submit.textContent='Saving…';
+    status.textContent='Saving your profile…';
+    status.className='account-status';
+    const profile={name,phone,submittedAt:new Date().toISOString()};
+
+    // Save locally first so the registration gate still works when the site is opened offline
+    // or when browser storage is restricted (for example, some file:// contexts).
+    const storageMode=writeProfile(profile);
+    showProfile(profile);
+
+    let remoteSent=false;
+    let remoteMessage='';
+    try {
+      const payload=new FormData();
+      payload.append('name',name);
+      payload.append('phone',phone);
+      payload.append('_subject','New visitor profile — Ephrem Learning Library');
+      const controller=('AbortController' in window)?new AbortController():null;
+      const timeout=controller?window.setTimeout(()=>controller.abort(),12000):null;
+      const response=await fetch('https://formspree.io/f/xgayyqja',{
+        method:'POST',body:payload,headers:{'Accept':'application/json'},
+        ...(controller?{signal:controller.signal}:{})
+      });
+      if(timeout)window.clearTimeout(timeout);
+      if(!response.ok){
+        let detail='Formspree could not accept the submission.';
+        try{const data=await response.json();if(data.errors&&data.errors.length)detail=data.errors.map(item=>item.message).join(' ');}catch(ignore){}
+        throw new Error(detail);
+      }
+      remoteSent=true;
+    } catch(error) {
+      remoteMessage=(error&&error.name==='AbortError')?'The contact service took too long to respond.':'The contact service could not be reached.';
+    }
+
+    closeOverlay(registrationOverlay);
+    if(!remoteSent){
+      // The profile is still usable on this device; clearly disclose that email delivery failed.
+      window.setTimeout(()=>{
+        const privacy=document.querySelector('#accountInfoOverlay .account-privacy');
+        privacy.textContent=remoteMessage+' Your profile is saved on this device, but the owner was not notified. You can still use the website.';
+        openOverlay(accountInfoOverlay);
+      },120);
+    }
+    if(storageMode==='session'){
+      document.getElementById('accountInfoTitle').textContent='Account Information';
+      document.querySelector('#accountInfoOverlay .account-privacy').textContent='Your profile is saved for this browser session only. It may not remain after you close the browser.';
+    } else if(storageMode==='memory'){
+      document.querySelector('#accountInfoOverlay .account-privacy').textContent='Your profile is active only until this page is refreshed or closed because browser storage is unavailable.';
+    }
+    submit.disabled=false;
+    submit.textContent=editing?'Save Changes':'Submit & Continue';
+  });
+})();
+</script>
+
 </body>
 </html>
